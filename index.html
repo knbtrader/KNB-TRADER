@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNB Trader | Elite Trading Platform</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+    :root { --accent: #10b981; --bg: #020617; }
+    
+    /* Gunakan background gradien yang sangat lebar dan geser posisinya */
+    body{
+        margin:0;
+        font-family:'Inter',system-ui,sans-serif;
+        color:#f8fafc;
+        min-height:100vh;
+        overflow-x:hidden;
+        background:
+        radial-gradient(circle at 15% 15%, rgba(59,130,246,.15), transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(168,85,247,.12), transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(16,185,129,.08), transparent 30%),
+        linear-gradient(180deg,#020617 0%,#030712 40%,#0f172a 100%);
+        background-attachment:fixed;
+    }
+
+    @keyframes activeBg {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Hilangkan background-image pada body::before agar tidak menumpuk */
+    body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(16,185,129,.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(16,185,129,.05) 1px, transparent 1px);
+background-size:50px 50px;
+animation:gridMove 15s linear infinite;
+pointer-events:none;
+}
+
+@keyframes gridMove{
+from{transform:translateY(0)}
+to{transform:translateY(50px)}
+}
+
+#chartCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+opacity:.35;
+}
+
+    /* --- SISA CSS LAINNYA TETAP SAMA --- */
+    .btn-install { display: none; margin: 20px auto 0 auto; padding: 12px 30px; background: rgba(255,255,255,0.1); border: 1px solid var(--accent); color: var(--accent); border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+    .btn-install:hover { background: var(--accent); color: #000; }
+    #liveToast{
+position:fixed;
+top:180px;
+left:20px;
+
+z-index:9999;
+
+background:rgba(15,23,42,.85);
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(16,185,129,.3);
+
+padding:15px 18px;
+border-radius:16px;
+width:280px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+
+animation:slideIn .4s ease-out;
+}
+    @keyframes slideIn{
+from{
+transform:translateX(100px);
+opacity:0;
+}
+to{
+transform:translateX(0);
+opacity:1;
+}
+}
+    .hero { padding: 120px 20px; text-align: center; }
+    .tentang-kami { padding: 80px 20px; background: rgba(2, 6, 23, 0.4); backdrop-filter: blur(5px); }
+    .testimoni { padding: 80px 20px; background: rgba(2, 6, 23, 0.2); }
+    header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:10px;
+margin:10px;
+padding:12px 20px;
+background:rgba(2,6,23,.75);
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+z-index:1000;
+}
+
+/* logo sama seperti signal */
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+height:28px;
+width:auto;
+display:block;
+}
+
+.logo span{
+font-size:1.1rem;
+font-weight:800;
+letter-spacing:-0.5px;
+color:#fff;
+}
+
+.logo span span{
+color:#10b981;
+}
+
+/* nav sama seperti signal */
+nav{
+display:flex;
+align-items:center;
+gap:30px;
+margin-left:auto;
+flex-wrap:wrap;
+}
+
+nav a{
+color:#94a3b8;
+text-decoration:none;
+font-size:.9rem;
+font-weight:500;
+}
+
+nav a:hover{
+color:#fff;
+}
+
+.user-profile{
+    display:none;
+    align-items:center;
+    gap:12px;
+    padding:8px 14px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:50px;
+}
+
+background:
+linear-gradient(
+135deg,
+#10b981,
+#3b82f6
+);
+
+box-shadow:
+0 0 15px rgba(16,185,129,.3);
+
+.user-email{
+font-weight:700;
+font-size:.85rem;
+color:#fff;
+}
+   .nav-avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:2px solid #10b981;
+    object-fit:cover;
+}
+
+
+    .user-email{
+    font-size:.85rem;
+    font-weight:600;
+    color:#fff;
+}
+    .hero h1{
+font-size:7rem;
+font-weight:900;
+line-height:.95;
+letter-spacing:-4px;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#10b981,
+#38bdf8,
+#ffffff
+);
+
+background-size:300%;
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:heroGlow 8s linear infinite;
+}
+
+@keyframes heroGlow{
+0%{background-position:0%}
+100%{background-position:300%}
+}
+    .hero p { font-size: 1.3rem; color: #94a3b8; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn-primary { padding: 18px 45px; background: var(--accent); color: #000; text-decoration: none; border-radius: 50px; font-weight: 700; transition: 0.3s; display: inline-block; }
+    .btn-primary:hover { box-shadow: 0 0 30px var(--accent); transform: translateY(-3px); }
+    h2 { text-align: center; font-size: 2.2rem; margin-bottom: 50px; color: #fff; }
+    .grid-container { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+    .card {background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:30px;border-radius:28px;width:190px;text-align:center;backdrop-filter:blur(24px);box-shadow:0 20px 60px rgba(0,0,0,.35);transition:.4s;}
+    .card:hover{
+transform:
+translateY(-12px)
+scale(1.05);
+
+border-color:#10b981;
+
+box-shadow:
+0 0 20px rgba(16,185,129,.3),
+0 0 60px rgba(16,185,129,.15);
+}
+    .feature-icon { width: 50px; height: 50px; margin: 0 auto 15px; display: block; filter: brightness(0) invert(1); opacity: 0.8; }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 15px; overflow: hidden; border: 1px solid #1e293b; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .name { font-weight: 700; font-size: 0.9rem; margin-top: 10px; color: var(--accent); }
+    .logout-red { color: #ef4444 !important; border: 1px solid #ef4444; padding: 6px 16px; border-radius: 8px; cursor: pointer; }
+    .btn-signin { padding: 8px 20px; border-radius: 8px; text-decoration: none; color: #fff; border: 1px solid #334155; }
+    .footer-section { padding: 60px 20px; background: rgba(0,0,0,0.5); text-align: center; }
+    .disclaimer-box { max-width: 900px; margin: 0 auto 40px auto; padding: 25px; border: 1px solid #7f1d1d; background: rgba(127, 29, 29, 0.05); border-radius: 12px; text-align: left; }
+    .disclaimer-box h4 { color: #ef4444; margin: 0 0 10px 0; display: flex; align-items: center; gap: 10px; }
+    .disclaimer-box p { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; margin: 0; }
+    .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+    .footer-links a { color: #64748b; text-decoration: none; font-size: 0.9rem; }
+    .footer-links a:hover { color: #fff; }
+    .ticker{
+position:relative;
+overflow:hidden;
+
+background:#10b981;
+
+color:#000;
+
+font-weight:700;
+
+padding:12px 0;
+
+white-space:nowrap;
+
+font-size:.9rem;
+}
+
+.market-bar{
+overflow:hidden;
+background:
+linear-gradient(
+90deg,
+rgba(15,23,42,.95),
+rgba(2,6,23,.95)
+);
+
+border-bottom:
+1px solid rgba(255,255,255,.05);
+
+padding:14px 0;
+}
+
+.market-track{
+display:flex;
+gap:30px;
+width:max-content;
+animation:marketMove 25s linear infinite;
+}
+
+.market-item{
+
+display:flex;
+align-items:center;
+gap:10px;
+
+padding:10px 20px;
+
+background:
+rgba(255,255,255,.04);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+border-radius:50px;
+
+backdrop-filter:blur(20px);
+
+font-weight:700;
+}
+
+.market-item span{
+color:#fff;
+}
+
+.market-item small{
+color:#10b981;
+font-size:.85rem;
+}
+
+.eur small{
+color:#ef4444;
+}
+
+@keyframes marketMove{
+
+0%{
+transform:translateX(100%);
+}
+
+100%{
+transform:translateX(-100%);
+}
+
+}
+body::after{
+content:'';
+position:fixed;
+inset:0;
+
+background:
+radial-gradient(circle at 20% 20%,rgba(16,185,129,.15),transparent 30%),
+radial-gradient(circle at 80% 30%,rgba(59,130,246,.12),transparent 30%),
+radial-gradient(circle at 50% 90%,rgba(168,85,247,.08),transparent 35%);
+
+animation:floatGlow 12s ease-in-out infinite;
+
+pointer-events:none;
+}
+
+@keyframes floatGlow{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-20px);
+}
+}
+    .copyright { color: #334155; font-size: 0.8rem; } .stats{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:70px;
+max-width:1000px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.stat-box{
+flex:1;
+padding:30px;
+border-radius:24px;
+
+background:
+linear-gradient(
+180deg,
+rgba(255,255,255,.08),
+rgba(255,255,255,.02)
+);
+
+border:1px solid rgba(16,185,129,.2);
+
+backdrop-filter:blur(25px);
+
+transition:.4s;
+}
+
+.stat-box:hover{
+transform:translateY(-10px);
+box-shadow:
+0 0 30px rgba(16,185,129,.25);
+}
+
+.stat-box h2{
+font-size:3rem;
+margin:0;
+color:#10b981;
+}
+
+.stat-box p{
+margin-top:10px;
+color:#94a3b8;
+}
+.about-desc{
+
+max-width:900px;
+
+margin:
+0 auto 60px auto;
+
+text-align:center;
+
+font-size:1.15rem;
+
+line-height:1.9;
+
+color:#94a3b8;
+
+padding:0 20px;
+
+}
+.premium-banner{
+text-align:center;
+padding:120px 20px 100px;
+margin-top:80px;
+
+background:
+linear-gradient(
+90deg,
+rgba(16,185,129,.08),
+rgba(59,130,246,.08)
+);
+
+border-top:
+1px solid rgba(255,255,255,.05);
+
+border-bottom:
+1px solid rgba(255,255,255,.05);
+}
+
+.premium-banner h2{
+
+font-size:3rem;
+
+margin-bottom:15px;
+
+}
+
+.premium-banner p{
+
+color:#94a3b8;
+
+font-size:1.1rem;
+
+}
+.feedback-subtitle{
+text-align:center;
+color:#94a3b8;
+max-width:700px;
+margin:-20px auto 50px;
+font-size:1.1rem;
+}
+
+.rating{
+font-size:1.2rem;
+color:#facc15;
+margin-bottom:15px;
+}
+
+.profit-tag{
+display:inline-block;
+padding:8px 15px;
+background:rgba(16,185,129,.15);
+border:1px solid rgba(16,185,129,.3);
+border-radius:30px;
+color:#10b981;
+font-weight:700;
+font-size:.85rem;
+margin-bottom:15px;
+}
+
+.testimonial-card{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(25px);
+padding:30px;
+border-radius:25px;
+width:280px;
+transition:.4s;
+}
+
+.testimonial-card:hover{
+transform:translateY(-10px);
+box-shadow:
+0 0 30px rgba(16,185,129,.2);
+}
+.features-slider{
+overflow:hidden;
+max-width:1400px;
+margin:auto;
+padding:20px 0;
+}
+
+.features-track{
+display:flex;
+gap:25px;
+width:max-content;
+animation:slideCards 30s linear infinite;
+will-change:transform;
+}
+
+.features-slider{
+overflow:hidden;
+width:100%;
+max-width:100%;
+}
+
+.features-track:hover{
+animation-play-state:paused;
+}
+
+@keyframes slideCards{
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-50%);
+}
+}
+
+.features-track .card{
+min-width:260px;
+}
+/* Akurasi */
+.card:nth-child(1){
+border-color:#22c55e;
+box-shadow:0 0 30px rgba(34,197,94,.15);
+}
+
+/* AI */
+.card:nth-child(2){
+border-color:#8b5cf6;
+box-shadow:0 0 30px rgba(139,92,246,.15);
+}
+
+/* Market */
+.card:nth-child(3){
+border-color:#3b82f6;
+box-shadow:0 0 30px rgba(59,130,246,.15);
+}
+
+/* Realtime */
+.card:nth-child(4){
+border-color:#f59e0b;
+box-shadow:0 0 30px rgba(245,158,11,.15);
+}
+
+/* Risk */
+.card:nth-child(5){
+border-color:#ef4444;
+box-shadow:0 0 30px rgba(239,68,68,.15);
+}
+
+/* Trader Aktif */
+.card:nth-child(6){
+border-color:#06b6d4;
+box-shadow:0 0 30px rgba(6,182,212,.15);
+}
+
+/* XAUUSD */
+.card:nth-child(7){
+border-color:#eab308;
+box-shadow:0 0 30px rgba(234,179,8,.15);
+}
+
+/* Forex */
+.card:nth-child(8){
+border-color:#6366f1;
+box-shadow:0 0 30px rgba(99,102,241,.15);
+}
+
+/* Crypto */
+.card:nth-child(9){
+border-color:#f97316;
+box-shadow:0 0 30px rgba(249,115,22,.15);
+}
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+height:45px;
+width:auto;
+object-fit:contain;
+}
+
+.logo span{
+font-size:1.6rem;
+font-weight:800;
+color:#fff;
+letter-spacing:-1px;
+}
+
+.logo span span{
+color:#10b981;
+}
+.testimonial-slider{
+overflow:hidden;
+max-width:1200px;
+margin:0 auto;
+padding:20px 0;
+}
+
+.testimonial-track{
+display:flex;
+gap:20px;
+width:max-content;
+animation:scrollTesti 35s linear infinite;
+}
+
+.testimonial-track:hover{
+animation-play-state:paused;
+}
+
+@keyframes scrollTesti{
+0%{
+transform:translateX(0);
+}
+100%{
+transform:translateX(-50%);
+}
+}
+
+.testimonial-card{
+min-width:280px;
+}
+.avatar-wa{
+width:55px;
+height:55px;
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-weight:800;
+font-size:1.2rem;
+color:#fff;
+
+background:linear-gradient(135deg,#10b981,#3b82f6);
+
+box-shadow:0 0 20px rgba(16,185,129,.25);
+
+margin-bottom:12px;
+}
+.testimonial-header{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:12px;
+}
+
+.avatar-wa{
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:800;
+font-size:1.2rem;
+color:#fff;
+background:linear-gradient(135deg,#10b981,#3b82f6);
+box-shadow:0 0 15px rgba(16,185,129,.25);
+}
+
+.user-info{
+display:flex;
+flex-direction:column;
+}
+
+.user-info .name{
+font-size:1rem;
+font-weight:800;
+color:#fff;
+}
+
+.user-info .status{
+font-size:.75rem;
+color:#10b981;
+font-weight:600;
+}
+
+.testimonial-card{
+min-width:260px;
+}
+
+.hero-badge-wrap{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:25px 0;
+}
+
+.hero-badge{
+    padding:10px 18px;
+    background:rgba(16,185,129,.15);
+    border:1px solid #10b981;
+    border-radius:30px;
+    color:#10b981;
+    font-size:.85rem;
+    font-weight:700;
+    text-align:center;
+}
+
+@media (max-width:768px){
+
+header{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    padding:10px;
+    gap:10px;
+}
+
+.logo span{
+    font-size:14px;
+}
+
+.logo img{
+    height:22px;
+}
+
+.logo span{
+    font-size:12px;
+}
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+nav::-webkit-scrollbar{
+    display:none;
+}
+
+nav a{
+    font-size:12px;
+}
+
+.user-profile{
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    width:100%;
+    padding:10px;
+
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+}
+
+.nav-avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.user-email{
+    font-size:12px;
+    max-width:180px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.hero{
+    padding:90px 16px 50px;
+}
+
+.hero h1{
+    font-size:2.1rem;
+    line-height:1.2;
+    letter-spacing:-1px;
+    margin-bottom:15px;
+    word-break:break-word;
+}
+
+.hero p{
+    font-size:0.9rem;
+    line-height:1.6;
+    margin-bottom:20px;
+    padding:0 5px;
+}
+
+.stats{
+    flex-direction:column;
+    gap:12px;
+    margin-top:25px;
+}
+
+.stat-box{
+    padding:18px;
+    border-radius:16px;
+}
+
+.stat-box h2{
+    font-size:1.8rem;
+}
+
+.grid-container{
+    flex-direction:column;
+    align-items:center;
+}
+
+.features-track .card{
+    min-width:220px;
+}
+
+.testimonial-card{
+    min-width:240px;
+}
+
+.hero-badge-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+.hero-badge{
+    width:280px;
+    max-width:90%;
+    padding:12px 18px;
+    text-align:center;
+    white-space:normal;
+    box-sizing:border-box;
+}
+
+#liveToast{
+top:250px;
+left:10px;
+width:220px;
+font-size:12px;
+padding:12px;
+}
+
+.user-profile{
+    display:flex !important;
+}
+
+#userProfile{
+    display:flex !important;
+}
+
+.nav-avatar{
+    display:block !important;
+    width:28px !important;
+    height:28px !important;
+}
+
+.user-email{
+    display:block !important;
+    font-size:11px !important;
+}
+}
+
+html,
+body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+main,
+section,
+header,
+footer{
+    max-width:100vw;
+    overflow-x:hidden;
+}
+
+</style>
+</head>
+
+<body>
+<canvas id="chartCanvas"></canvas>
+<div id="liveToast">
+        <small style="color:#94a3b8">Aktivitas Terbaru:</small>
+        <div id="toastContent" style="font-weight:600; margin-top:5px; font-size: 0.9rem; color: #fff;"></div>
+    </div>
+    <div class="market-bar">
+
+<div class="market-track">
+
+<div class="market-item gold">
+🟡 XAUUSD
+<span>2358.40</span>
+<small>+1.25%</small>
+</div>
+
+<div class="market-item btc">
+🟠 BTCUSD
+<span>108,450</span>
+<small>+3.18%</small>
+</div>
+
+<div class="market-item nasdaq">
+🔵 NASDAQ
+<span>22,840</span>
+<small>+0.87%</small>
+</div>
+
+<div class="market-item eur">
+🔴 EURUSD
+<span>1.0825</span>
+<small>-0.22%</small>
+</div>
+
+<div class="market-item us30">
+🟢 US30
+<span>44,520</span>
+<small>+0.41%</small>
+</div>
+
+</div>
+
+</div>
+
+    <header>
+    <div class="logo">
+        <img src="assets/logo.png.png" alt="KNB Trader Logo">
+        <span>KNB<span>TRADER</span></span>
+    </div>
+
+    <nav>
+        <div id="userProfile" class="user-profile">
+            <span id="userEmailText" class="user-email"></span>
+            <img id="userAvatar" class="nav-avatar" alt="Profile">
+        </div>
+
+        <a href="index.html">Home</a>
+        <a href="signals.html">Signals</a>
+        <a href="plans.html">Plans</a>
+        <a href="signin.html" id="authBtn">Sign In</a>
+    </nav>
+</header>
+
+    <main>
+        <section class="hero">
+            <h1>
+Elite Trading Signals
+<br>
+For Serious Traders
+</h1>
+            <p>Analisis XAUUSD, Forex, Crypto dan Indeks dengan sistem trading profesional. Dapatkan sinyal berkualitas tinggi dan update market real-time.<p>
+Join thousands of profitable traders using
+real-time XAUUSD, Forex & Crypto signals
+with institutional-grade analysis.
+            </p>
+            <div class="hero-badge-wrap">
+
+    <div class="hero-badge">
+        ⚡ High Accuracy Trading Signals
+    </div>
+
+    <div class="hero-badge">
+        📈 Live Market Analysis
+    </div>
+
+</div>
+            <a href="signals.html" class="btn-primary" id="signalBtn">Access Premium Signals →</a>
+            <br><br>
+            <button id="btnInstall" class="btn-install">Install Aplikasi</button>
+            <div class="stats">
+
+    <div class="stat-box">
+        <h2>12K+ Active Members</h2>
+        <p>Active Traders</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>87%</h2>
+        <p>Win Rate</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>24/7 Signal Updates</h2>
+        <p>Market Analysis</p>
+    </div>
+
+</div>
+
+</div> 
+<section class="premium-banner">
+
+<h2>
+Trusted By Traders Worldwide
+</h2>
+
+<p>
+Professional Trading Signals • Daily Market Analysis • AI Scanner
+</p>
+
+</section>
+       <section class="tentang-kami">
+
+<h2>Mengapa Memilih KNB Trader?</h2>
+
+<p class="about-desc">
+
+KNB Trader adalah komunitas trading profesional
+yang berfokus pada analisis XAUUSD, Forex,
+Crypto dan Indeks Global.
+
+Kami membantu trader mengambil keputusan
+lebih cepat melalui sinyal berkualitas,
+analisis market harian, serta manajemen risiko
+yang terstruktur.
+
+Dengan kombinasi pengalaman trader profesional,
+AI Market Scanner, dan update market real-time,
+kami membantu ribuan trader meningkatkan
+konsistensi profit mereka.
+
+</p>
+
+<div class="grid-container">
+
+<div class="features-slider">
+
+<div class="features-track">
+
+<div class="card accuracy-card">
+
+<svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M20 6L9 17l-5-5"/>
+</svg>
+
+<h3>87%</h3>
+<p>Tingkat Akurasi Sinyal</p>
+
+</div>
+
+<div class="card ai-card">
+
+<svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/>
+<circle cx="12" cy="12" r="4"/>
+</svg>
+
+<h3>AI Scanner</h3>
+<p>Mendeteksi Peluang Trading</p>
+
+</div>
+
+<div class="card market-card">
+
+<svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="12" r="10"/>
+<path d="M2 12h20M12 2a15 15 0 0 1 0 20"/>
+</svg>
+
+<h3>24 Jam</h3>
+<p>Pemantauan Market Global</p>
+
+</div>
+
+<div class="card realtime-card">
+
+<svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M13 2L3 14h7l-1 8 10-12h-7z"/>
+</svg>
+
+<h3>Realtime</h3>
+<p>Notifikasi Sinyal Instan</p>
+
+</div>
+
+<div class="card risk-card">
+
+<svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/>
+</svg>
+
+<h3>Risk Control</h3>
+<p>Manajemen Risiko Profesional</p>
+
+</div>
+</div>
+
+        </section>
+
+        
+
+</div>
+       <section class="testimoni">
+
+<h2>Kisah Sukses Trader</h2>
+<p class="feedback-subtitle">
+Hasil nyata dari member KNB Trader.
+</p>
+
+<div class="testimonial-slider">
+<div class="testimonial-track">
+
+<!-- 20 TESTIMONI -->
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">R</div>
+        <div class="user-info">
+            <div class="name">R*** A.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Sejak pakai KNB, entry jadi lebih jelas dan profit lebih stabil.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">D</div>
+        <div class="user-info">
+            <div class="name">D*** P.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Analisa XAUUSD sangat membantu untuk scalping harian.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">K</div>
+        <div class="user-info">
+            <div class="name">K*** R.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Sinyal cepat dan tidak pernah telat entry.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">M</div>
+        <div class="user-info">
+            <div class="name">M*** S.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Risk management sangat jelas, jadi lebih aman trading.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">A</div>
+        <div class="user-info">
+            <div class="name">A*** P.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Market update selalu real-time, sangat membantu.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">F</div>
+        <div class="user-info">
+            <div class="name">F*** H.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Profit saya jadi lebih konsisten setiap minggu.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">B</div>
+        <div class="user-info">
+            <div class="name">B*** S.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Analisa mudah dipahami bahkan untuk pemula.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">S</div>
+        <div class="user-info">
+            <div class="name">S*** L.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Entry point sangat akurat untuk XAUUSD.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">R</div>
+        <div class="user-info">
+            <div class="name">R*** D.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Trading jadi lebih disiplin dan tidak emosional.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">D</div>
+        <div class="user-info">
+            <div class="name">D*** N.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Sinyal sangat cocok untuk scalping cepat.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">A</div>
+        <div class="user-info">
+            <div class="name">A*** W.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Profit meningkat setelah ikut analisa KNB.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">T</div>
+        <div class="user-info">
+            <div class="name">T*** J.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Market selalu update, tidak ketinggalan momentum.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">L</div>
+        <div class="user-info">
+            <div class="name">L*** M.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Sangat membantu untuk keputusan entry cepat.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">Y</div>
+        <div class="user-info">
+            <div class="name">Y*** A.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Analisa jelas dan tidak membingungkan.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">N</div>
+        <div class="user-info">
+            <div class="name">N*** P.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Cocok untuk trader harian seperti saya.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">E</div>
+        <div class="user-info">
+            <div class="name">E*** B.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Strategi trading jadi lebih terarah.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">H</div>
+        <div class="user-info">
+            <div class="name">H*** K.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Sinyal sangat membantu mengurangi loss.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">F</div>
+        <div class="user-info">
+            <div class="name">F*** S.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Entry selalu sesuai arah market.</p>
+
+</div>
+
+<div class="testimonial-card">
+
+    <div class="testimonial-header">
+        <div class="avatar-wa">C</div>
+        <div class="user-info">
+            <div class="name">C*** M.</div>
+            <div class="status">Verified Trader</div>
+        </div>
+    </div>
+
+    <div class="rating">★★★★★</div>
+    <p>Support dan analisa sangat cepat.</p>
+
+</div>
+
+</div>
+</div>
+
+</section>
+           <h2>Trader Success Stories</h2>
+
+<p class="feedback-subtitle">
+Real results from traders using KNB Trader signals and market analysis.
+</p>
+            <div class="grid-container">
+                
+        </section>
+    </main>
+
+    <footer class="footer-section">
+        <div class="disclaimer-box">
+            <h4>⚠ NO FINANSIAL ADVICE (RISK DISCLAIMER) - WAJIB DIBACA</h4>
+            <p>Perdagangan instrumen keuangan memiliki tingkat risiko kerugian yang tinggi. KNB Trader adalah perangkat lunak analisis dan visualisasi data. Segala keputusan trading ada di tangan Anda.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Syarat & Ketentuan</a>
+        </div>
+        <div class="copyright">&copy; 2026 KNB Trader. All rights reserved.</div>
+    </footer>
+
+    <script>
+        let deferredPrompt;
+        const btnInstall = document.getElementById('btnInstall');
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            btnInstall.style.display = 'block';
+        });
+        btnInstall.addEventListener('click', () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((c) => { if (c.outcome === 'accepted') btnInstall.style.display = 'none'; });
+            }
+        });
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+        const authBtn = document.getElementById('authBtn');
+        const userProfile = document.getElementById('userProfile');
+        const userEmailText = document.getElementById('userEmailText');
+        const userAvatar = document.getElementById('userAvatar');
+        const signalBtn = document.getElementById('signalBtn');
+
+        if (localStorage.getItem("isLoggedIn") === "true") {
+            userProfile.style.display = "flex";
+            userEmailText.textContent = localStorage.getItem("userEmail");
+            const photo = localStorage.getItem("userPhoto");
+
+if(photo){
+
+userAvatar.src = photo;
+
+}else{
+
+const email = localStorage.getItem("userEmail") || "User";
+
+userAvatar.style.display = "flex";
+
+userAvatar.style.alignItems = "center";
+userAvatar.style.justifyContent = "center";
+
+userAvatar.style.background =
+"linear-gradient(135deg,#10b981,#3b82f6)";
+
+userAvatar.style.color = "#fff";
+
+userAvatar.alt = email.charAt(0).toUpperCase();
+}
+            authBtn.textContent = "Logout";
+            authBtn.classList.add("logout-red");
+            authBtn.classList.remove("btn-signin");
+            authBtn.onclick = () => { localStorage.clear(); window.location.href = "index.html"; };
+        }
+
+        signalBtn.addEventListener('click', (e) => {
+            if (localStorage.getItem("isLoggedIn") !== "true") {
+                e.preventDefault(); alert("Silakan Login terlebih dahulu!"); window.location.href = "signin.html";
+            }
+        });
+
+        const toast = document.getElementById('liveToast');
+const toastContent = document.getElementById('toastContent');
+
+const users = [
+{ name:"R*** A", avatar:"R" },
+{ name:"D*** P", avatar:"D" },
+{ name:"K*** R", avatar:"K" },
+{ name:"M*** S", avatar:"M" },
+{ name:"A*** P", avatar:"A" },
+{ name:"F*** H", avatar:"F" },
+{ name:"B*** S", avatar:"B" },
+{ name:"S*** L", avatar:"S" }
+];
+
+const plans = [
+{ name:"Starter Plan", time:"1 Bulan", color:"#10b981" },
+{ name:"Pro Trader Plan", time:"3 Bulan", color:"#3b82f6" },
+{ name:"Elite Signal Plan", time:"12 Bulan", color:"#f59e0b" }
+];
+
+function showRandomActivity(){
+
+const user = users[Math.floor(Math.random()*users.length)];
+const plan = plans[Math.floor(Math.random()*plans.length)];
+
+toastContent.innerHTML = `
+<div style="display:flex;align-items:center;gap:10px;">
+
+<div style="
+width:40px;
+height:40px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:800;
+color:#fff;
+background:linear-gradient(135deg,#10b981,#3b82f6);
+box-shadow:0 0 10px rgba(16,185,129,.3);
+">
+${user.avatar}
+</div>
+
+<div>
+<div style="font-weight:700;color:#fff;font-size:.85rem;">
+${user.name} baru berlangganan
+</div>
+
+<div style="font-size:.75rem;color:${plan.color};font-weight:600;">
+${plan.name} (${plan.time})
+</div>
+</div>
+
+</div>
+`;
+
+toast.style.display = "block";
+
+setTimeout(()=>{
+toast.style.display = "none";
+},3500);
+
+}
+
+setInterval(showRandomActivity, Math.random()*2000 + 3000);
+    </script>
+</body>
+</html>
+

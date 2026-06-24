@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans | KNB Trader</title>
+    <style>
+        body { background: #050505; color: #fff; font-family: 'Inter', sans-serif; margin: 0; min-height: 100vh; }
+        
+        /* Header Modern - Konsisten */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 20px 8%; background: rgba(10, 15, 25, 0.4);
+            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; color: #10B981; letter-spacing: 1px; }
+        nav { display: flex; align-items: center; gap: 25px; }
+        nav a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; padding: 8px 12px; border-radius: 8px; }
+        nav a:hover { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+
+        /* User & Auth Style */
+        .user-info { 
+            font-size: 0.85rem; color: #9CA3AF; background: rgba(255,255,255,0.03); 
+            padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .logout-red { 
+            color: #EF4444 !important; font-weight: 600; cursor: pointer; 
+            background: rgba(239, 68, 68, 0.1); padding: 8px 16px; border-radius: 8px; border: none;
+        }
+        .logout-red:hover { background: #EF4444; color: #fff !important; }
+
+        /* Pricing Section */
+        .section-wrapper { padding: 80px 20px; text-align: center; }
+        .price-container { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; margin-top: 50px; }
+        .price-card {
+            background: rgba(10, 15, 25, 0.6); backdrop-filter: blur(20px); padding: 40px;
+            border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 280px; transition: 0.4s; position: relative;
+        }
+        .price-card:hover { transform: translateY(-10px); border-color: #10B981; }
+        .price-card h3 { font-size: 1.2rem; margin-bottom: 5px; color: #9CA3AF; }
+        .price-card h1 { font-size: 2.2rem; margin: 15px 0; color: #10B981; }
+        
+        .badge {
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: #10B981; color: #000; padding: 4px 15px; 
+            border-radius: 20px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+        }
+        .btn-plan {
+            display: inline-block; margin-top: 20px; padding: 12px 30px;
+            background: #10B981; color: #000; text-decoration: none;
+            border-radius: 12px; font-weight: bold; transition: 0.3s;
+        }
+        .btn-plan:hover { background: #fff; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">KNB TRADER</div>
+        <nav>
+            <span id="userDisplay" class="user-info"></span>
+            <a href="index.html">Home</a>
+            <a href="signals.html">Signals</a>
+            <a href="plans.html" style="color: #10B981;">Plans</a>
+            <span id="authBtn" class="logout-red">Logout</span>
+        </nav>
+    </header>
+
+    <main class="section-wrapper">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Pilih Paket Berlangganan</h1>
+        <p style="color: #6B7280;">Dapatkan akses sinyal trading akurat setiap hari</p>
+        
+        <div class="price-container">
+            <div class="price-card">
+                <h3>1 Bulan</h3>
+                <h1>Rp30.000</h1>
+                <a href="#" class="btn-plan">Pilih Paket</a>
+            </div>
+
+            <div class="price-card" style="border: 2px solid #10B981;">
+                <div class="badge">Terlaris</div>
+                <h3>3 Bulan</h3>
+                <h1>Rp70.000</h1>
+                <a href="#" class="btn-plan" style="background: #10B981;">Pilih Paket</a>
+            </div>
+
+            <div class="price-card">
+                <h3>1 Tahun</h3>
+                <h1>Rp500.000</h1>
+                <a href="#" class="btn-plan">Pilih Paket</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const authBtn = document.getElementById('authBtn');
+        const userDisplay = document.getElementById('userDisplay');
+        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+
+        if (isLoggedIn) {
+            userDisplay.textContent = `${localStorage.getItem("userName")} (${localStorage.getItem("userEmail")})`;
+            authBtn.onclick = () => { localStorage.clear(); window.location.href = "index.html"; };
+        } else {
+            window.location.href = "signin.html";
+        }
+    </script>
+</body>
+</html>
