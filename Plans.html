@@ -5,25 +5,157 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing Plans | KNB Trader</title>
     <style>
-        body { background: #050505; color: #fff; font-family: 'Inter', sans-serif; margin: 0; min-height: 100vh; }
+        body{
+margin:0;
+font-family:'Inter',sans-serif;
+color:#fff;
+overflow-x:hidden;
+background:
+radial-gradient(circle at 15% 20%, rgba(16,185,129,.12), transparent 25%),
+radial-gradient(circle at 85% 25%, rgba(59,130,246,.12), transparent 25%),
+radial-gradient(circle at 50% 90%, rgba(168,85,247,.10), transparent 35%),
+linear-gradient(
+180deg,
+#020617 0%,
+#030712 35%,
+#0f172a 100%
+);
+min-height:100vh;
+position:relative;
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+
+background:
+radial-gradient(circle at 20% 20%, rgba(16,185,129,.15), transparent 25%),
+radial-gradient(circle at 80% 30%, rgba(59,130,246,.15), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(168,85,247,.10), transparent 30%);
+
+filter:blur(80px);
+
+animation:premiumGlow 12s ease-in-out infinite;
+
+pointer-events:none;
+z-index:-2;
+}
+
+@keyframes premiumGlow{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-40px);
+}
+}
+
+body::after{
+content:'';
+position:fixed;
+inset:0;
+
+background:
+linear-gradient(rgba(16,185,129,.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(16,185,129,.04) 1px, transparent 1px);
+
+background-size:50px 50px;
+
+animation:gridMove 15s linear infinite;
+
+pointer-events:none;
+z-index:-1;
+}
+
+@keyframes gridMove{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(50px);
+}
+}
         
         /* Header Modern - Konsisten */
-        header { 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 20px 8%; background: rgba(10, 15, 25, 0.4);
-            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05);
-            position: sticky; top: 0; z-index: 1000;
-        }
-        .logo { font-size: 1.6rem; font-weight: 800; color: #10B981; letter-spacing: 1px; }
-        nav { display: flex; align-items: center; gap: 25px; }
-        nav a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; padding: 8px 12px; border-radius: 8px; }
-        nav a:hover { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+        header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:10px;
+margin:10px;
+padding:12px 20px;
+background:rgba(2,6,23,.75);
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+z-index:1000;
+}
+        .logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+height:28px;
+width:auto;
+display:block;
+}
+
+.logo span{
+font-size:1.1rem;
+font-weight:800;
+letter-spacing:-0.5px;
+color:#fff;
+}
+
+.user-email{
+font-weight:700;
+font-size:.85rem;
+color:#fff;
+}
+
+.logo span span{
+color:#10b981;
+}
+
+        nav{
+display:flex;
+align-items:center;
+gap:30px;
+margin-left:auto;
+}
+        nav a{
+color:#94a3b8;
+text-decoration:none;
+font-size:.9rem;
+font-weight:500;
+}
+       nav a:hover{
+color:#fff;
+}
 
         /* User & Auth Style */
-        .user-info { 
-            font-size: 0.85rem; color: #9CA3AF; background: rgba(255,255,255,0.03); 
-            padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);
-        }
+        .user-profile{
+display:none;
+align-items:center;
+gap:12px;
+padding:8px 14px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:50px;
+}
+
+.nav-avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+border:2px solid #10b981;
+object-fit:cover;
+}
         .logout-red { 
             color: #EF4444 !important; font-weight: 600; cursor: pointer; 
             background: rgba(239, 68, 68, 0.1); padding: 8px 16px; border-radius: 8px; border: none;
@@ -32,15 +164,45 @@
 
         /* Pricing Section */
         .section-wrapper { padding: 80px 20px; text-align: center; }
-        .price-container { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; margin-top: 50px; }
-        .price-card {
-            background: rgba(10, 15, 25, 0.6); backdrop-filter: blur(20px); padding: 40px;
-            border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.08);
-            width: 280px; transition: 0.4s; position: relative;
-        }
-        .price-card:hover { transform: translateY(-10px); border-color: #10B981; }
-        .price-card h3 { font-size: 1.2rem; margin-bottom: 5px; color: #9CA3AF; }
-        .price-card h1 { font-size: 2.2rem; margin: 15px 0; color: #10B981; }
+        .price-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:50px;
+}
+        .price-card{
+position:relative;
+width:320px;
+padding:40px 30px;
+border-radius:28px;
+
+background:rgba(255,255,255,.04);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(25px);
+
+box-shadow:0 20px 60px rgba(0,0,0,.35);
+
+transition:.4s;
+}
+        .price-card:hover{
+transform:translateY(-12px);
+box-shadow:
+0 0 25px rgba(16,185,129,.25);
+}
+
+        .price-card h3{
+font-size:1.5rem;
+margin-bottom:10px;
+}
+
+        .price-card h1{
+font-size:3rem;
+color:#10b981;
+margin:15px 0;
+}
         
         .badge {
             position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
@@ -53,57 +215,506 @@
             border-radius: 12px; font-weight: bold; transition: 0.3s;
         }
         .btn-plan:hover { background: #fff; transform: scale(1.05); }
+
+        .pricing-header{
+text-align:center;
+margin-bottom:50px;
+}
+
+.premium-tag{
+display:inline-block;
+padding:10px 18px;
+border-radius:30px;
+background:rgba(245,158,11,.15);
+border:1px solid rgba(245,158,11,.4);
+color:#fbbf24;
+font-weight:700;
+margin-bottom:20px;
+}
+
+.pricing-header h1{
+font-size:4rem;
+font-weight:900;
+margin:10px 0;
+}
+
+.pricing-header h1 span{
+color:#10b981;
+}
+
+.pricing-header p{
+color:#94a3b8;
+font-size:1.1rem;
+}
+
+.benefit-row{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.benefit-item{
+padding:12px 20px;
+border-radius:40px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.plan-icon{
+font-size:2.2rem;
+margin-bottom:15px;
+}
+
+.price-card h1{
+font-size:3rem;
+color:#10b981;
+}
+
+.price-card ul{
+list-style:none;
+padding:0;
+margin:25px 0;
+text-align:left;
+}
+
+.price-card li{
+padding:8px 0;
+color:#cbd5e1;
+}
+
+.popular{
+border:2px solid #f59e0b;
+transform:scale(1.05);
+box-shadow:0 0 40px rgba(245,158,11,.25);
+}
+
+.popular-badge{
+position:absolute;
+top:-15px;
+left:50%;
+transform:translateX(-50%);
+background:#f59e0b;
+color:#000;
+padding:8px 18px;
+border-radius:30px;
+font-weight:800;
+}
+
+.save-tag{
+display:inline-block;
+padding:6px 14px;
+border-radius:20px;
+background:rgba(16,185,129,.15);
+color:#10b981;
+font-size:.8rem;
+font-weight:700;
+margin-bottom:15px;
+}
+
+.btn-plan{
+display:inline-block;
+padding:8px 18px;
+margin-top:15px;
+border-radius:10px;
+text-align:center;
+text-decoration:none;
+font-weight:600;
+font-size:17px;
+width:auto;
+min-width:130px;
+}
+
+.btn-green{
+background:#10b981 !important;
+color:#fff !important;
+}
+
+
+.premium-btn{
+background:#f59e0b;
+color:#000;
+}
+
+.plan-desc{
+color:#94a3b8;
+font-size:.95rem;
+line-height:1.8;
+margin:15px 0 25px;
+min-height:110px;
+}
+
+.payment-modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.8);
+backdrop-filter:blur(10px);
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.payment-box{
+width:420px;
+max-width:92%;
+padding:25px;
+
+background:
+linear-gradient(
+180deg,
+rgba(15,23,42,.98),
+rgba(2,6,23,.98)
+);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:25px;
+
+box-shadow:
+0 0 50px rgba(16,185,129,.15);
+
+animation:showModal .3s ease;
+}
+
+@keyframes showModal{
+from{
+transform:translateY(30px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+.payment-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.payment-top h2{
+margin:0;
+}
+
+.payment-top span{
+cursor:pointer;
+font-size:22px;
+}
+
+.pay-desc{
+color:#94a3b8;
+font-size:14px;
+line-height:1.6;
+}
+
+.pay-price{
+font-size:42px;
+font-weight:900;
+color:#10b981;
+margin:20px 0;
+text-align:center;
+}
+
+.qris-box{
+text-align:center;
+padding:20px;
+border-radius:18px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.qris-box img{
+width:220px;
+max-width:100%;
+border-radius:12px;
+background:#fff;
+padding:10px;
+}
+
+.qris-box p{
+color:#94a3b8;
+font-size:13px;
+margin-top:12px;
+}
+
+.payment-info{
+margin-top:20px;
+}
+
+.info-row{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.confirm-btn{
+display:block;
+text-align:center;
+margin-top:25px;
+padding:15px;
+
+background:
+linear-gradient(
+135deg,
+#10b981,
+#059669
+);
+
+color:#fff;
+font-weight:700;
+text-decoration:none;
+
+border-radius:14px;
+}
+
+        @media (max-width:768px){
+
+header{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    padding:10px;
+    gap:10px;
+}
+
+.logo img{
+    height:22px;
+}
+
+.logo span{
+    font-size:12px;
+}
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+nav a{
+    font-size:12px;
+}
+
+.user-profile{
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    width:100%;
+    padding:10px;
+
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+}
+
+.nav-avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.user-email{
+    font-size:12px;
+    max-width:180px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.pricing-header h1{
+font-size:2.3rem;
+}
+
+.popular{
+transform:none;
+}
+
+.price-card{
+width:100%;
+max-width:320px;
+margin:auto;
+}
+
+        }
+
     </style>
 </head>
 <body>
     <header>
-        <div class="logo">KNB TRADER</div>
-        <nav>
-            <span id="userDisplay" class="user-info"></span>
-            <a href="index.html">Home</a>
-            <a href="signals.html">Signals</a>
-            <a href="plans.html" style="color: #10B981;">Plans</a>
-            <span id="authBtn" class="logout-red">Logout</span>
-        </nav>
-    </header>
+
+<div class="logo">
+    <img src="assets/logo.png.png" alt="KNB Trader Logo">
+    <span>KNB<span>TRADER</span></span>
+</div>
+
+<nav>
+
+    <div id="userProfile" class="user-profile">
+        <span id="userEmailText" class="user-email"></span>
+        <img id="userAvatar" class="nav-avatar" alt="Profile">
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="signals.html">Signals</a>
+    <a href="plans.html">Plans</a>
+    <a href="signin.html" id="authBtn">Sign In</a>
+
+</nav>
+
+</header>
 
     <main class="section-wrapper">
-        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Pilih Paket Berlangganan</h1>
-        <p style="color: #6B7280;">Dapatkan akses sinyal trading akurat setiap hari</p>
-        
-        <div class="price-container">
-            <div class="price-card">
-                <h3>1 Bulan</h3>
-                <h1>Rp30.000</h1>
-                <a href="#" class="btn-plan">Pilih Paket</a>
-            </div>
 
-            <div class="price-card" style="border: 2px solid #10B981;">
-                <div class="badge">Terlaris</div>
-                <h3>3 Bulan</h3>
-                <h1>Rp70.000</h1>
-                <a href="#" class="btn-plan" style="background: #10B981;">Pilih Paket</a>
-            </div>
+<h1 style="font-size:2.8rem;margin-bottom:10px;text-align:center;">
+🚀 Pilih Paket Trading Anda
+</h1>
 
-            <div class="price-card">
-                <h3>1 Tahun</h3>
-                <h1>Rp500.000</h1>
-                <a href="#" class="btn-plan">Pilih Paket</a>
-            </div>
+<p style="color:#94A3B8;text-align:center;margin-bottom:50px;">
+Akses sinyal premium XAUUSD, Forex & Crypto dengan analisa profesional.
+</p>
+
+<div class="price-container">
+
+    <!-- PRO -->
+    <div class="price-card popular">
+
+        <div class="badge">
+            🔥 PALING POPULER
         </div>
-    </main>
+
+        <h3>💎 Pro Trader</h3>
+
+        <h1>
+            Rp100.000
+            <span style="font-size:14px;color:#94a3b8;">
+                /permanent
+            </span>
+        </h1>
+
+        <ul class="plan-features">
+            <li>✅ Semua Fitur Starter</li>
+            <li>✅ Analisa Market Harian</li>
+            <li>✅ Forex & Crypto Signals</li>
+            <li>✅ Prioritas Update Sinyal</li>
+            <li>✅ Risk Management</li>
+        </ul>
+
+        <a href="javascript:void(0)"
+class="btn-plan btn-green"
+onclick="openPayment()">
+Ambil Paket →
+</a>
+
+    </div>
+
+</div>
+
+</main>
 
     <script>
-        const authBtn = document.getElementById('authBtn');
-        const userDisplay = document.getElementById('userDisplay');
-        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+const authBtn = document.getElementById('authBtn');
+const userProfile = document.getElementById('userProfile');
+const userEmailText = document.getElementById('userEmailText');
+const userAvatar = document.getElementById('userAvatar');
 
-        if (isLoggedIn) {
-            userDisplay.textContent = `${localStorage.getItem("userName")} (${localStorage.getItem("userEmail")})`;
-            authBtn.onclick = () => { localStorage.clear(); window.location.href = "index.html"; };
-        } else {
-            window.location.href = "signin.html";
-        }
-    </script>
+if (localStorage.getItem("isLoggedIn") === "true") {
+
+    userProfile.style.display = "flex";
+
+    userEmailText.textContent =
+        localStorage.getItem("userEmail");
+
+    const photo = localStorage.getItem("userPhoto");
+
+    if(photo){
+        userAvatar.src = photo;
+    }
+
+    authBtn.textContent = "Logout";
+    authBtn.classList.add("logout-red");
+
+    authBtn.onclick = () => {
+        localStorage.clear();
+        window.location.href = "index.html";
+    };
+}
+
+function openPayment(){
+document.getElementById("paymentModal").style.display="flex";
+}
+
+function closePayment(){
+document.getElementById("paymentModal").style.display="none";
+}
+
+window.onclick=function(e){
+
+const modal=document.getElementById("paymentModal");
+
+if(e.target===modal){
+closePayment();
+}
+
+}
+</script>
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" class="payment-modal">
+
+<div class="payment-box">
+
+<div class="payment-top">
+<h2>💎 Upgrade Pro Trader</h2>
+<span onclick="closePayment()">✕</span>
+</div>
+
+<p class="pay-desc">
+Akses penuh signal premium KNB Trader.
+Pembayaran sekali untuk akses permanen.
+</p>
+
+<div class="pay-price">
+Rp100.000
+</div>
+
+<div class="qris-box">
+
+<img src="assets/qris.png" alt="QRIS">
+
+<p>Scan QRIS untuk melakukan pembayaran</p>
+
+</div>
+
+<div class="payment-info">
+
+<div class="info-row">
+<span>Nominal</span>
+<b>Rp100.000</b>
+</div>
+
+<div class="info-row">
+<span>Status</span>
+<b style="color:#f59e0b;">Menunggu Pembayaran</b>
+</div>
+
+</div>
+
+<a href="https://wa.me/6281387216828"
+class="confirm-btn"
+target="_blank">
+✅ Saya Sudah Bayar
+</a>
+
+</div>
+
+</div>
 </body>
 </html>

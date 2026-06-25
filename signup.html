@@ -21,10 +21,41 @@
     </div>
 
     <script>
-        document.getElementById('regBtn').addEventListener('click', function() {
-            alert("Pendaftaran berhasil! Silakan Sign In.");
-            window.location.href = "signin.html";
-        });
+        document.getElementById('regBtn').addEventListener('click', async function() {
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const pass = document.getElementById('pass').value;
+
+    const res = await fetch("https://script.google.com/macros/s/AKfycbzdAaWzal79exK7JNU-8dHI8WuZL4tRNi7dt3bL7_Klxxy4bNcW_t1BiI71-1qiI-dl/exec",{
+        method:"POST",
+        body:JSON.stringify({
+            action:"signup",
+            name:name,
+            email:email,
+            password:pass
+        })
+    });
+
+    const result = await res.text();
+
+    if(result === "SUCCESS"){
+
+        alert("Pendaftaran berhasil!");
+
+        window.location.href="signin.html";
+
+    }else if(result === "EXISTS"){
+
+        alert("Email sudah terdaftar!");
+
+    }else{
+
+        alert("Terjadi kesalahan!");
+
+    }
+
+});
     </script>
 </body>
 </html>
